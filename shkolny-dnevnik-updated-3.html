@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой школьный дневник</title>
+  <style>
+    :root { --blue:#315eea; --ink:#202944; --muted:#75809a; --bg:#f4f6fc; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial, sans-serif; background:var(--bg); color:var(--ink); }
+    header { background:linear-gradient(120deg,#315eea,#744be8); color:white; padding:28px 6%; }
+    header h1 { margin:0 0 8px; font-size:clamp(25px,4vw,36px); }
+    header p { margin:0; opacity:.9; }
+    .wrap { max-width:1100px; margin:26px auto; padding:0 18px; }
+    .welcome { display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; margin-bottom:20px; }
+    .welcome h2 { margin:0 0 6px; }
+    .date { color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(12,1fr); gap:18px; }
+    .card { background:white; border-radius:16px; padding:20px; box-shadow:0 5px 22px #26365c0d; }
+    .schedule { grid-column:span 7; }
+    .grades { grid-column:span 5; }
+    .homework { grid-column:span 12; }
+    .delivery { grid-column:span 7; }
+    .info { grid-column:span 5; }
+    .menu-item { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid #edf0f7; }
+    .menu-item:last-child { border:0; }
+    .menu-item small { display:block; color:var(--muted); margin-top:4px; }
+    .price { font-weight:bold; white-space:nowrap; }
+    .cart-total { margin:14px 0; font-weight:bold; }
+    .notice { background:#fff7e8; color:#80551b; padding:12px; border-radius:10px; line-height:1.5; font-size:14px; }
+    h3 { margin:0 0 16px; font-size:19px; }
+    table { width:100%; border-collapse:collapse; }
+    th,td { text-align:left; padding:12px 9px; border-bottom:1px solid #edf0f7; }
+    th { color:var(--muted); font-size:13px; font-weight:600; }
+    td { font-size:14px; }
+    .grade { display:inline-block; min-width:28px; text-align:center; padding:5px 8px; border-radius:8px; background:#e9f8ef; color:#16834a; font-weight:bold; }
+    .grade.bad { background:#fff0e8; color:#d66a24; }
+    .task { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid #edf0f7; }
+    .task:last-child { border:0; }
+    .task input { width:18px; height:18px; accent-color:var(--blue); }
+    .task label { flex:1; }
+    .done label { color:#9aa3b5; text-decoration:line-through; }
+    .tag { color:var(--blue); font-size:12px; font-weight:bold; }
+    button { border:0; border-radius:10px; padding:11px 15px; color:white; background:var(--blue); cursor:pointer; font-weight:bold; }
+    button:hover { filter:brightness(.94); }
+    .add-row { display:flex; gap:9px; margin-top:14px; }
+    .add-row input { flex:1; min-width:0; border:1px solid #dfe4f0; border-radius:10px; padding:11px; font-size:14px; }
+    footer { text-align:center; color:var(--muted); padding:25px; font-size:13px; }
+    @media(max-width:720px) { .schedule,.grades,.delivery,.info { grid-column:span 12; } .card { padding:16px; } th,td { padding:10px 5px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📘 Мой школьный дневник</h1>
+    <p>Расписание, оценки и домашние задания — всё в одном месте</p>
+  </header>
+
+  <main class="wrap">
+    <section class="welcome">
+      <div>
+        <h2>Привет, ученик! 👋</h2>
+        <div class="date" id="today"></div>
+      </div>
+      <button onclick="window.print()">Распечатать дневник</button>
+    </section>
+
+    <div class="grid">
+      <section class="card schedule">
+        <h3>🗓️ Расписание на неделю</h3>
+        <table>
+          <thead><tr><th>День</th><th>Уроки</th></tr></thead>
+          <tbody>
+            <tr><td>Понедельник</td><td>Математика, Русский язык, История, Биология</td></tr>
+            <tr><td>Вторник</td><td>Английский, География, Физика, Физкультура</td></tr>
+            <tr><td>Среда</td><td>Литература, Математика, Информатика, Химия</td></tr>
+            <tr><td>Четверг</td><td>История, Русский язык, Биология, Английский</td></tr>
+            <tr><td>Пятница</td><td>Физика, География, Математика, Физкультура</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card grades">
+        <h3>⭐ Последние оценки</h3>
+        <table>
+          <thead><tr><th>Предмет</th><th>Оценка</th></tr></thead>
+          <tbody>
+            <tr><td>Математика</td><td><span class="grade">5</span></td></tr>
+            <tr><td>Русский язык</td><td><span class="grade">4</span></td></tr>
+            <tr><td>История</td><td><span class="grade">5</span></td></tr>
+            <tr><td>Физика</td><td><span class="grade bad">3</span></td></tr>
+            <tr><td>Английский язык</td><td><span class="grade">4</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+
+      <section class="card delivery">
+        <h3>🍗 Доставка KFC — меню</h3>
+        <p class="date">Учебный пример меню. Заказ и оплата на сайте не оформляются.</p>
+        <div class="menu-item">
+          <div><strong>Баскет с курицей</strong><small>Курица и гарнир</small></div>
+          <span class="price">499 ₽</span>
+        </div>
+        <div class="menu-item">
+          <div><strong>Бургер с курицей</strong><small>Бургер с хрустящей курицей</small></div>
+          <span class="price">249 ₽</span>
+        </div>
+        <div class="menu-item">
+          <div><strong>Картофель фри</strong><small>Порция картофеля</small></div>
+          <span class="price">129 ₽</span>
+        </div>
+        <div class="menu-item">
+          <div><strong>Напиток</strong><small>На выбор</small></div>
+          <span class="price">99 ₽</span>
+        </div>
+        <div class="cart-total">Доставка: рассчитывается при оформлении у официального сервиса.</div>
+        <button onclick="alert('Это демонстрационный раздел. Для реального заказа воспользуйтесь официальным сервисом KFC в вашем регионе.')">Перейти к заказу</button>
+      </section>
+
+      <section class="card info">
+        <h3>ℹ️ Информация о вейпах</h3>
+        <div class="notice">
+          Продажа вейпов на сайте не размещается. Никотин вызывает зависимость, а аэрозоль электронных сигарет не является безвредным.
+          Береги здоровье и не начинай употреблять никотин.
+        </div>
+      </section>
+
+      <section class="card homework">
+        <h3>📝 Домашние задания</h3>
+        <div id="tasks">
+          <div class="task"><input type="checkbox" id="t1"><label for="t1"><span class="tag">Математика</span><br>Решить упражнения № 120–125</label></div>
+          <div class="task"><input type="checkbox" id="t2"><label for="t2"><span class="tag">История</span><br>Прочитать параграф 8</label></div>
+          <div class="task"><input type="checkbox" id="t3"><label for="t3"><span class="tag">Английский язык</span><br>Выучить новые слова</label></div>
+        </div>
+        <div class="add-row">
+          <input id="newTask" type="text" placeholder="Добавить домашнее задание...">
+          <button onclick="addTask()">Добавить</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>Мой школьный дневник · Учись, развивайся и достигай целей!</footer>
+
+  <script>
+    const date = new Date();
+    document.getElementById('today').textContent =
+      date.toLocaleDateString('ru-RU', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+    function addTask() {
+      const input = document.getElementById('newTask');
+      const value = input.value.trim();
+      if (!value) return;
+      const id = 'task-' + Date.now();
+      const row = document.createElement('div');
+      row.className = 'task';
+      const box = document.createElement('input');
+      box.type = 'checkbox'; box.id = id;
+      const label = document.createElement('label');
+      label.htmlFor = id; label.textContent = value;
+      row.append(box, label);
+      document.getElementById('tasks').appendChild(row);
+      input.value = '';
+      box.addEventListener('change', () => row.classList.toggle('done', box.checked));
+    }
+    document.querySelectorAll('.task input').forEach(box =>
+      box.addEventListener('change', () => box.parentElement.classList.toggle('done', box.checked))
+    );
+    document.getElementById('newTask').addEventListener('keydown', e => {
+      if (e.key === 'Enter') addTask();
+    });
+  </script>
+</body>
+</html>
